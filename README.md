@@ -280,8 +280,8 @@ const cleanContent = optimizeHtml(scrapedHTML, {
 
 ## Requirements
 
-- Node.js 22 or higher
-- TypeScript 5.0+ (for development)
+- Node.js 22.12 or higher
+- For development: Node.js ^22.18.0 || ^24.11.0 || >=26.0.0 (Vite+ requirement)
 
 ## Development
 

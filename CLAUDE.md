@@ -11,13 +11,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `pnpm test:coverage` - Run tests with coverage report
 - `pnpm build` - Build the library with `vp pack` (tsdown; dual ESM/CommonJS output)
 - `pnpm dev` - Build in watch mode for development
-- `pnpm type-check` - TypeScript type checking without emit
 - `pnpm lint` - Lint with Oxlint (`vp lint`)
 - `pnpm lint:fix` - Auto-fix lint issues
 - `pnpm format` - Format with Oxfmt (`vp fmt`)
 - `pnpm check` - Format check, lint, and type-check together (`vp check`)
 - `pnpm check:fix` - Format and apply lint auto-fixes
-- `pnpm run ci` - Complete CI pipeline (check, type-check, build, test). Use `pnpm run`, since `pnpm ci` is a pnpm built-in
+- `pnpm run ci` - Complete CI pipeline (check, build, test). Use `pnpm run`, since `pnpm ci` is a pnpm built-in
 
 ### Specific Test Commands
 
@@ -86,7 +85,7 @@ Follows TDD methodology with comprehensive test coverage:
 - **Oxlint** / **Oxfmt** (`vp lint` / `vp fmt` / `vp check`) for linting and formatting with recommended defaults
 - **Vitest** (`vp test`) for testing; import test APIs from `vite-plus/test`
 - Dual package exports supporting both import/require patterns
-- Requires Node.js 22+
+- Requires Node.js 22.12+; the Vite+ development toolchain requires Node.js ^22.18.0 || ^24.11.0 || >=26.0.0
 
 ### Critical Implementation Notes
 

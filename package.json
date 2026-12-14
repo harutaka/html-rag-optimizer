@@ -45,29 +45,27 @@
     "test": "vp test",
     "test:coverage": "vp test run --coverage",
     "test:watch": "vp test watch",
-    "type-check": "tsc --noEmit",
     "lint": "vp lint",
     "lint:fix": "vp lint --fix",
     "format": "vp fmt",
     "check": "vp check",
     "check:fix": "vp check --fix",
-    "ci": "vp check && pnpm type-check && vp pack && vp test",
+    "ci": "vp check && vp pack && vp test",
     "prepublish": "pnpm run build"
   },
   "dependencies": {
-    "commander": "^12.0.0",
-    "node-html-parser": "^6.1.13"
+    "commander": "^15.1.0"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
     "@vitest/coverage-v8": "catalog:",
-    "typescript": "^5.5.0",
+    "typescript": "^7.0.2",
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.12.0"
   },
   "packageManager": "pnpm@10.15.1"
 }

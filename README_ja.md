@@ -280,8 +280,8 @@ const cleanContent = optimizeHtml(scrapedHTML, {
 
 ## 要件
 
-- Node.js 22以上
-- TypeScript 5.0以上（開発時）
+- Node.js 22.12以上
+- 開発時: Node.js ^22.18.0 || ^24.11.0 || >=26.0.0（Vite+の要件）
 
 ## 開発
 
