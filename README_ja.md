@@ -23,7 +23,7 @@ npm install @harutakax/html-rag-optimizer
 ### プログラマティックAPI
 
 ```typescript
-import { optimizeHtml } from '@harutakax/html-rag-optimizer';
+import { optimizeHtml } from "@harutakax/html-rag-optimizer";
 
 const html = `
 <div class="container">
@@ -60,29 +60,29 @@ html-rag-optimizer input.html -o output.html --keep-attributes --exclude-tags sc
 
 ## 設定オプション
 
-| オプション | 型 | デフォルト | 説明 |
-|--------|------|---------|-------------|
-| `keepAttributes` | `boolean` | `false` | HTML属性を保持 |
-| `removeEmpty` | `boolean` | `true` | 空要素を削除 |
-| `preserveWhitespace` | `boolean` | `false` | 空白文字の書式を保持 |
-| `excludeTags` | `string[]` | `[]` | 削除から除外するタグ |
-| `removeComments` | `boolean` | `true` | HTMLコメントを削除 |
-| `minifyText` | `boolean` | `true` | テキストコンテンツを正規化・圧縮 |
+| オプション           | 型         | デフォルト | 説明                             |
+| -------------------- | ---------- | ---------- | -------------------------------- |
+| `keepAttributes`     | `boolean`  | `false`    | HTML属性を保持                   |
+| `removeEmpty`        | `boolean`  | `true`     | 空要素を削除                     |
+| `preserveWhitespace` | `boolean`  | `false`    | 空白文字の書式を保持             |
+| `excludeTags`        | `string[]` | `[]`       | 削除から除外するタグ             |
+| `removeComments`     | `boolean`  | `true`     | HTMLコメントを削除               |
+| `minifyText`         | `boolean`  | `true`     | テキストコンテンツを正規化・圧縮 |
 
 ## 高度な使用方法
 
 ### カスタム設定
 
 ```typescript
-import { optimizeHtml } from '@harutakax/html-rag-optimizer';
+import { optimizeHtml } from "@harutakax/html-rag-optimizer";
 
 const options = {
   keepAttributes: false,
   removeEmpty: true,
   preserveWhitespace: false,
-  excludeTags: ['code', 'pre'], // コードブロックは削除しない
+  excludeTags: ["code", "pre"], // コードブロックは削除しない
   removeComments: true,
-  minifyText: true
+  minifyText: true,
 };
 
 const optimized = optimizeHtml(html, options);
@@ -91,29 +91,29 @@ const optimized = optimizeHtml(html, options);
 ### ファイル処理
 
 ```typescript
-import { optimizeHtmlFile, optimizeHtmlDir } from '@harutakax/html-rag-optimizer';
+import { optimizeHtmlFile, optimizeHtmlDir } from "@harutakax/html-rag-optimizer";
 
 // 単一ファイルの処理
-await optimizeHtmlFile('input.html', 'output.html', options);
+await optimizeHtmlFile("input.html", "output.html", options);
 
 // ディレクトリ全体の処理
-await optimizeHtmlDir('./docs', './optimized', options);
+await optimizeHtmlDir("./docs", "./optimized", options);
 ```
 
 ### カスタムロジックでのバッチ処理
 
 ```typescript
-import { optimizeHtml } from '@harutakax/html-rag-optimizer';
-import { promises as fs } from 'fs';
+import { optimizeHtml } from "@harutakax/html-rag-optimizer";
+import { promises as fs } from "fs";
 
 async function processBatch(files: string[]) {
   const results = await Promise.all(
     files.map(async (file) => {
-      const html = await fs.readFile(file, 'utf-8');
+      const html = await fs.readFile(file, "utf-8");
       return optimizeHtml(html, {
-        removeComments: true
+        removeComments: true,
       });
-    })
+    }),
   );
   return results;
 }
@@ -122,6 +122,7 @@ async function processBatch(files: string[]) {
 ## CLIリファレンス
 
 ### 基本コマンド
+
 グローバルインストールした前提とする。
 
 ```bash
@@ -171,8 +172,9 @@ html-rag-optimizer --input-dir ./src --output-dir ./dist
 ## 最適化される内容
 
 ### デフォルトで削除されるもの
+
 - `<script>`タグとその内容
-- `<style>`タグとその内容  
+- `<style>`タグとその内容
 - `<meta>`タグ
 - HTMLコメント（`<!-- -->`）
 - 全てのHTML属性（class、id、styleなど）
@@ -180,35 +182,54 @@ html-rag-optimizer --input-dir ./src --output-dir ./dist
 - 余分な空白文字とフォーマット
 
 ### 保持されるもの
+
 - セマンティックHTML構造
 - テキストコンテンツ
 - 必須タグ（見出し、段落、リストなど）
 - HTMLエンティティ（`&amp;`、`&lt;`など）
 
 ### 最適化前
+
 ```html
 <!DOCTYPE html>
 <html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <title>サンプルページ</title>
-  <style>body { font-family: Arial; }</style>
-</head>
-<body>
-  <div class="container" id="main">
-    <h1 class="title">   私たちのサイトへようこそ   </h1>
-    <!-- ナビゲーションがここに入ります -->
-    <p class="intro">これは   サンプル   段落です。</p>
-    <div></div>
-    <script>console.log('hello');</script>
-  </div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>サンプルページ</title>
+    <style>
+      body {
+        font-family: Arial;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" id="main">
+      <h1 class="title">私たちのサイトへようこそ</h1>
+      <!-- ナビゲーションがここに入ります -->
+      <p class="intro">これは サンプル 段落です。</p>
+      <div></div>
+      <script>
+        console.log("hello");
+      </script>
+    </div>
+  </body>
 </html>
 ```
 
 ### 最適化後
+
 ```html
-<html><head><title>サンプルページ</title></head><body><div><h1>私たちのサイトへようこそ</h1><p>これはサンプル段落です。</p></div></body></html>
+<html>
+  <head>
+    <title>サンプルページ</title>
+  </head>
+  <body>
+    <div>
+      <h1>私たちのサイトへようこそ</h1>
+      <p>これはサンプル段落です。</p>
+    </div>
+  </body>
+</html>
 ```
 
 ## パフォーマンス
@@ -221,6 +242,7 @@ html-rag-optimizer --input-dir ./src --output-dir ./dist
 ## 使用例
 
 ### RAGシステム
+
 ベクターデータベースと検索システム用にHTMLコンテンツを準備：
 
 ```typescript
@@ -228,29 +250,31 @@ html-rag-optimizer --input-dir ./src --output-dir ./dist
 const webContent = await fetchWebPage(url);
 const optimizedForRAG = optimizeHtml(webContent, {
   removeComments: true,
-  minifyText: true
+  minifyText: true,
 });
 // ベクターデータベースでoptimizedForRAGをインデックス化
 ```
 
 ### ドキュメント処理
+
 LLMに供給する前にドキュメントをクリーンアップ：
 
 ```typescript
-const docs = await fs.readFile('documentation.html', 'utf-8');
+const docs = await fs.readFile("documentation.html", "utf-8");
 const cleanDocs = optimizeHtml(docs, {
-  excludeTags: ['code', 'pre'], // コード例を保持
+  excludeTags: ["code", "pre"], // コード例を保持
 });
 ```
 
 ### Webスクレイピングのクリーンアップ
+
 解析用にスクレイピングしたコンテンツをクリーンアップ：
 
 ```typescript
 const scrapedHTML = await scrapeWebsite(url);
 const cleanContent = optimizeHtml(scrapedHTML, {
   removeComments: true,
-  minifyText: true
+  minifyText: true,
 });
 ```
 

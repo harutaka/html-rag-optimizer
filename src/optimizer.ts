@@ -9,10 +9,7 @@ const DEFAULT_OPTIONS: Required<OptimizeOptions> = {
   minifyText: true,
 };
 
-export function optimizeHtml(
-  html: string,
-  options: OptimizeOptions = {},
-): string {
+export function optimizeHtml(html: string, options: OptimizeOptions = {}): string {
   const opts = { ...DEFAULT_OPTIONS, ...options };
 
   if (!html.trim()) {
@@ -23,10 +20,7 @@ export function optimizeHtml(
   return optimizeWithRegex(html, opts);
 }
 
-function optimizeWithRegex(
-  html: string,
-  opts: Required<OptimizeOptions>,
-): string {
+function optimizeWithRegex(html: string, opts: Required<OptimizeOptions>): string {
   let result = html;
 
   // Remove DOCTYPE declaration
@@ -34,18 +28,12 @@ function optimizeWithRegex(
 
   // Remove script tags (unless excluded)
   if (!opts.excludeTags.includes("script")) {
-    result = result.replace(
-      /<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi,
-      "",
-    );
+    result = result.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "");
   }
 
   // Remove style tags (unless excluded)
   if (!opts.excludeTags.includes("style")) {
-    result = result.replace(
-      /<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi,
-      "",
-    );
+    result = result.replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, "");
   }
 
   // Remove meta tags (unless excluded)
@@ -62,10 +50,7 @@ function optimizeWithRegex(
   if (!opts.keepAttributes && opts.excludeTags.length > 0) {
     // Create a pattern that excludes the excluded tags
     const excludePattern = opts.excludeTags.join("|");
-    const regex = new RegExp(
-      `<((?!(?:${excludePattern})\\b)\\w+)\\s[^>]*>`,
-      "gi",
-    );
+    const regex = new RegExp(`<((?!(?:${excludePattern})\\b)\\w+)\\s[^>]*>`, "gi");
     result = result.replace(regex, "<$1>");
   } else if (!opts.keepAttributes) {
     result = result.replace(/<(\w+)\s[^>]*>/g, "<$1>");

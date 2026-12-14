@@ -46,9 +46,7 @@ const defaultResult = optimizeHtml(sampleHtml);
 console.log("Result:", defaultResult);
 console.log(
   "Length reduction:",
-  `${(
-    ((sampleHtml.length - defaultResult.length) / sampleHtml.length) * 100
-  ).toFixed(1)}%\n`,
+  `${(((sampleHtml.length - defaultResult.length) / sampleHtml.length) * 100).toFixed(1)}%\n`,
 );
 
 // Example 2: Keep attributes
@@ -57,10 +55,7 @@ const keepAttributesResult = optimizeHtml(sampleHtml, {
   keepAttributes: true,
 });
 console.log("Result:", keepAttributesResult);
-console.log(
-  "Contains class attributes:",
-  keepAttributesResult.includes('class="'),
-);
+console.log("Contains class attributes:", keepAttributesResult.includes('class="'));
 console.log();
 
 // Example 3: Exclude specific tags
@@ -121,6 +116,4 @@ for (let i = 0; i < iterations; i++) {
 const endTime = Date.now();
 const averageTime = (endTime - startTime) / iterations;
 console.log(`Processed ${iterations} documents in ${endTime - startTime}ms`);
-console.log(
-  `Average processing time: ${averageTime.toFixed(2)}ms per document`,
-);
+console.log(`Average processing time: ${averageTime.toFixed(2)}ms per document`);

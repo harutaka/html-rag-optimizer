@@ -2,11 +2,7 @@ import { promises as fs } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
 import { optimizeHtml, optimizeHtmlFile } from "../src/index";
 import { cleanupTempFiles, createTempFile } from "./helpers/file-utils";
-import {
-  generateComplexHtml,
-  generateLargeHtml,
-  generateMediumHtml,
-} from "./helpers/generators";
+import { generateComplexHtml, generateLargeHtml, generateMediumHtml } from "./helpers/generators";
 
 describe("Performance Tests", () => {
   let tempFiles: string[] = [];
@@ -31,23 +27,16 @@ describe("Performance Tests", () => {
   });
 
   it("should handle concurrent file processing efficiently", async () => {
-    const files = Array.from(
-      { length: 10 },
-      (_, i) => `/tmp/perf-test-${i}.html`,
-    );
+    const files = Array.from({ length: 10 }, (_, i) => `/tmp/perf-test-${i}.html`);
     tempFiles.push(...files);
 
     // Create test files
-    await Promise.all(
-      files.map((file) => fs.writeFile(file, generateMediumHtml())),
-    );
+    await Promise.all(files.map((file) => fs.writeFile(file, generateMediumHtml())));
 
     const startTime = Date.now();
 
     await Promise.all(
-      files.map((file) =>
-        optimizeHtmlFile(file, file.replace(".html", "-opt.html")),
-      ),
+      files.map((file) => optimizeHtmlFile(file, file.replace(".html", "-opt.html"))),
     );
 
     const endTime = Date.now();
@@ -165,9 +154,7 @@ describe("Performance Tests", () => {
 
     // Process all files concurrently
     await Promise.all(
-      inputFiles.map((inputFile, index) =>
-        optimizeHtmlFile(inputFile, outputFiles[index]),
-      ),
+      inputFiles.map((inputFile, index) => optimizeHtmlFile(inputFile, outputFiles[index])),
     );
 
     const endTime = Date.now();

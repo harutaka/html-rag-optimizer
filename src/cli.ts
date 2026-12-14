@@ -22,25 +22,18 @@ export async function runCli(args: string[] = process.argv): Promise<void> {
   const program = new Command();
 
   // Read package.json for version
-  const packageJson = JSON.parse(
-    await fs.readFile(resolve(__dirname, "../package.json"), "utf-8"),
-  );
+  const packageJson = JSON.parse(await fs.readFile(resolve(__dirname, "../package.json"), "utf-8"));
 
   program
     .name("html-rag-optimizer")
-    .description(
-      "HTML optimization tool for RAG (Retrieval-Augmented Generation) systems",
-    )
+    .description("HTML optimization tool for RAG (Retrieval-Augmented Generation) systems")
     .version(packageJson.version)
     .argument("[input]", "Input HTML file")
     .option("-o, --output <path>", "Output file or directory")
     .option("--input-dir <path>", "Input directory")
     .option("--output-dir <path>", "Output directory")
     .option("--keep-attributes", "Keep tag attributes")
-    .option(
-      "--exclude-tags <tags>",
-      "Exclude tags from removal (comma-separated)",
-    )
+    .option("--exclude-tags <tags>", "Exclude tags from removal (comma-separated)")
     .option("--preserve-whitespace", "Preserve whitespace")
     .option("--config <path>", "Configuration file path")
     .action(async (input: string, options: CliOptions) => {
@@ -55,16 +48,11 @@ export async function runCli(args: string[] = process.argv): Promise<void> {
   await program.parseAsync(args);
 }
 
-async function handleCliAction(
-  input: string,
-  options: CliOptions,
-): Promise<void> {
+async function handleCliAction(input: string, options: CliOptions): Promise<void> {
   // Build optimization options
   const optimizeOptions: OptimizeOptions = {
     keepAttributes: options.keepAttributes || false,
-    excludeTags: options.excludeTags
-      ? options.excludeTags.split(",").map((tag) => tag.trim())
-      : [],
+    excludeTags: options.excludeTags ? options.excludeTags.split(",").map((tag) => tag.trim()) : [],
     preserveWhitespace: options.preserveWhitespace || false,
   };
 
@@ -78,9 +66,7 @@ async function handleCliAction(
   // Handle directory processing
   if (options.inputDir && options.outputDir) {
     await optimizeHtmlDir(options.inputDir, options.outputDir, optimizeOptions);
-    console.log(
-      `Directory optimization completed: ${options.inputDir} -> ${options.outputDir}`,
-    );
+    console.log(`Directory optimization completed: ${options.inputDir} -> ${options.outputDir}`);
     return;
   }
 

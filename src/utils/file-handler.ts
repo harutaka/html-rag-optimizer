@@ -53,10 +53,7 @@ async function processDirectory(
 
     if (entry.isDirectory()) {
       await processDirectory(inputDir, outputDir, options, entryRelativePath);
-    } else if (
-      entry.isFile() &&
-      extname(entry.name).toLowerCase() === ".html"
-    ) {
+    } else if (entry.isFile() && extname(entry.name).toLowerCase() === ".html") {
       await optimizeHtmlFile(inputPath, outputPath, options);
     }
   }

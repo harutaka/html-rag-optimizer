@@ -22,9 +22,7 @@ describe("CLI Interface", () => {
 
     await fs.writeFile(tempInput, '<div class="test">CLI Test</div>');
 
-    const { stdout, stderr } = await execAsync(
-      `node bin/cli.js ${tempInput} -o ${tempOutput}`,
-    );
+    const { stdout, stderr } = await execAsync(`node bin/cli.js ${tempInput} -o ${tempOutput}`);
 
     expect(stderr).toBe("");
     expect(stdout).toContain("Optimization completed");
@@ -37,19 +35,14 @@ describe("CLI Interface", () => {
     const tempInput = join(testDir, "cli-options-input.html");
     const tempOutput = join(testDir, "cli-options-output.html");
 
-    await fs.writeFile(
-      tempInput,
-      '<div class="keep">Content</div><script>remove</script>',
-    );
+    await fs.writeFile(tempInput, '<div class="keep">Content</div><script>remove</script>');
 
     await execAsync(
       `node bin/cli.js ${tempInput} -o ${tempOutput} --keep-attributes --exclude-tags script`,
     );
 
     const result = await fs.readFile(tempOutput, "utf-8");
-    expect(result).toBe(
-      '<div class="keep">Content</div><script>remove</script>',
-    );
+    expect(result).toBe('<div class="keep">Content</div><script>remove</script>');
   });
 
   it("should show help when --help flag is used", async () => {
@@ -68,14 +61,9 @@ describe("CLI Interface", () => {
     const tempOutputDir = join(testDir, "cli-output-dir");
 
     await fs.mkdir(tempInputDir, { recursive: true });
-    await fs.writeFile(
-      join(tempInputDir, "test.html"),
-      '<div class="test">Dir Test</div>',
-    );
+    await fs.writeFile(join(tempInputDir, "test.html"), '<div class="test">Dir Test</div>');
 
-    await execAsync(
-      `node bin/cli.js --input-dir ${tempInputDir} --output-dir ${tempOutputDir}`,
-    );
+    await execAsync(`node bin/cli.js --input-dir ${tempInputDir} --output-dir ${tempOutputDir}`);
 
     const result = await fs.readFile(join(tempOutputDir, "test.html"), "utf-8");
     expect(result).toBe("<div>Dir Test</div>");
@@ -87,9 +75,7 @@ describe("CLI Interface", () => {
 
     await fs.writeFile(tempInput, "<div>   Multiple   spaces   </div>");
 
-    await execAsync(
-      `node bin/cli.js ${tempInput} -o ${tempOutput} --preserve-whitespace`,
-    );
+    await execAsync(`node bin/cli.js ${tempInput} -o ${tempOutput} --preserve-whitespace`);
 
     const result = await fs.readFile(tempOutput, "utf-8");
     expect(result).toBe("<div>   Multiple   spaces   </div>");
