@@ -2,7 +2,7 @@ import { exec } from "node:child_process";
 import { promises as fs } from "node:fs";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
 
 const execAsync = promisify(exec);
 const testDir = "/tmp/html-rag-optimizer-cli-test";
