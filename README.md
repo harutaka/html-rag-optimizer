@@ -280,7 +280,7 @@ const cleanContent = optimizeHtml(scrapedHTML, {
 
 ## Requirements
 
-- Node.js 18 or higher
+- Node.js 22 or higher
 - TypeScript 5.0+ (for development)
 
 ## Development
@@ -293,11 +293,11 @@ cd html-rag-optimizer
 # Install dependencies
 pnpm install
 
+# Build (required before running the CLI tests)
+pnpm build
+
 # Run tests
 pnpm test
-
-# Build
-pnpm build
 
 # Run examples
 pnpm dlx tsx examples/basic-usage.ts

@@ -6,21 +6,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### Development Commands
 
-- `pnpm test` - Run all tests with Vitest
+- `pnpm test` - Run all tests once with Vitest via Vite+ (`vp test`; CLI tests require `pnpm build` first)
 - `pnpm test:watch` - Run tests in watch mode for development
-- `pnpm test:coverage` - Run tests with coverage report (90% threshold)
-- `pnpm build` - Build the project with tsdown (dual ESM/CommonJS output)
+- `pnpm test:coverage` - Run tests with coverage report
+- `pnpm build` - Build the library with `vp pack` (tsdown; dual ESM/CommonJS output)
 - `pnpm dev` - Build in watch mode for development
 - `pnpm type-check` - TypeScript type checking without emit
-- `pnpm lint` - Check code with Biome linter
-- `pnpm lint:fix` - Auto-fix linting issues with Biome
-- `pnpm ci` - Complete CI pipeline (lint, type-check, test, build)
+- `pnpm lint` - Lint with Oxlint (`vp lint`)
+- `pnpm lint:fix` - Auto-fix lint issues
+- `pnpm format` - Format with Oxfmt (`vp fmt`)
+- `pnpm check` - Format check, lint, and type-check together (`vp check`)
+- `pnpm check:fix` - Format and apply lint auto-fixes
+- `pnpm run ci` - Complete CI pipeline (check, type-check, build, test). Use `pnpm run`, since `pnpm ci` is a pnpm built-in
 
 ### Specific Test Commands
 
-- `pnpm test optimizer.test.ts --run` - Run optimizer unit tests
-- `pnpm test cli.test.ts --run` - Run CLI integration tests
-- `pnpm test integration.test.ts performance.test.ts --run` - Run integration and performance tests
+- `pnpm test optimizer.test.ts` - Run optimizer unit tests
+- `pnpm test cli.test.ts` - Run CLI integration tests
+- `pnpm test integration.test.ts performance.test.ts` - Run integration and performance tests
 
 ### CLI Usage Examples
 
@@ -78,10 +81,12 @@ Follows TDD methodology with comprehensive test coverage:
 
 ### Build System
 
-- **tsdown** for dual ESM/CommonJS builds with sourcemaps
-- **Biome** for linting and formatting (replaces ESLint/Prettier)
-- **Vitest** for testing with 90% coverage thresholds
+- **Vite+** (`vite-plus`) as the unified toolchain; all tool config lives in `vite.config.ts`
+- **tsdown** (`vp pack`) for dual ESM/CommonJS builds with sourcemaps; `fixedExtension: false` keeps `.js` outputs for the package exports and bin
+- **Oxlint** / **Oxfmt** (`vp lint` / `vp fmt` / `vp check`) for linting and formatting with recommended defaults
+- **Vitest** (`vp test`) for testing; import test APIs from `vite-plus/test`
 - Dual package exports supporting both import/require patterns
+- Requires Node.js 22+
 
 ### Critical Implementation Notes
 
