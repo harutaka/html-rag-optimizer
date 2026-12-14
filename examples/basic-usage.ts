@@ -63,9 +63,6 @@ console.log("Optimized contains <style>:", optimized.includes("<style>"));
 console.log("Original contains <script>:", html.includes("<script>"));
 console.log("Optimized contains <script>:", optimized.includes("<script>"));
 console.log("Original contains class attributes:", html.includes('class="'));
-console.log(
-  "Optimized contains class attributes:",
-  optimized.includes('class="'),
-);
+console.log("Optimized contains class attributes:", optimized.includes('class="'));
 console.log("Original contains HTML comments:", html.includes("<!--"));
 console.log("Optimized contains HTML comments:", optimized.includes("<!--"));

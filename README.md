@@ -23,7 +23,7 @@ npm install @harutakax/html-rag-optimizer
 ### Programmatic API
 
 ```typescript
-import { optimizeHtml } from '@harutakax/html-rag-optimizer';
+import { optimizeHtml } from "@harutakax/html-rag-optimizer";
 
 const html = `
 <div class="container">
@@ -60,29 +60,29 @@ html-rag-optimizer input.html -o output.html --keep-attributes --exclude-tags sc
 
 ## Configuration Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `keepAttributes` | `boolean` | `false` | Preserve HTML attributes |
-| `removeEmpty` | `boolean` | `true` | Remove empty elements |
-| `preserveWhitespace` | `boolean` | `false` | Preserve whitespace formatting |
-| `excludeTags` | `string[]` | `[]` | Tags to exclude from removal |
-| `removeComments` | `boolean` | `true` | Remove HTML comments |
-| `minifyText` | `boolean` | `true` | Normalize and minify text content |
+| Option               | Type       | Default | Description                       |
+| -------------------- | ---------- | ------- | --------------------------------- |
+| `keepAttributes`     | `boolean`  | `false` | Preserve HTML attributes          |
+| `removeEmpty`        | `boolean`  | `true`  | Remove empty elements             |
+| `preserveWhitespace` | `boolean`  | `false` | Preserve whitespace formatting    |
+| `excludeTags`        | `string[]` | `[]`    | Tags to exclude from removal      |
+| `removeComments`     | `boolean`  | `true`  | Remove HTML comments              |
+| `minifyText`         | `boolean`  | `true`  | Normalize and minify text content |
 
 ## Advanced Usage
 
 ### Custom Configuration
 
 ```typescript
-import { optimizeHtml } from '@harutakax/html-rag-optimizer';
+import { optimizeHtml } from "@harutakax/html-rag-optimizer";
 
 const options = {
   keepAttributes: false,
   removeEmpty: true,
   preserveWhitespace: false,
-  excludeTags: ['code', 'pre'], // Don't remove code blocks
+  excludeTags: ["code", "pre"], // Don't remove code blocks
   removeComments: true,
-  minifyText: true
+  minifyText: true,
 };
 
 const optimized = optimizeHtml(html, options);
@@ -91,29 +91,29 @@ const optimized = optimizeHtml(html, options);
 ### File Processing
 
 ```typescript
-import { optimizeHtmlFile, optimizeHtmlDir } from '@harutakax/html-rag-optimizer';
+import { optimizeHtmlFile, optimizeHtmlDir } from "@harutakax/html-rag-optimizer";
 
 // Process single file
-await optimizeHtmlFile('input.html', 'output.html', options);
+await optimizeHtmlFile("input.html", "output.html", options);
 
 // Process entire directory
-await optimizeHtmlDir('./docs', './optimized', options);
+await optimizeHtmlDir("./docs", "./optimized", options);
 ```
 
 ### Batch Processing with Custom Logic
 
 ```typescript
-import { optimizeHtml } from '@harutakax/html-rag-optimizer';
-import { promises as fs } from 'fs';
+import { optimizeHtml } from "@harutakax/html-rag-optimizer";
+import { promises as fs } from "fs";
 
 async function processBatch(files: string[]) {
   const results = await Promise.all(
     files.map(async (file) => {
-      const html = await fs.readFile(file, 'utf-8');
+      const html = await fs.readFile(file, "utf-8");
       return optimizeHtml(html, {
-        removeComments: true
+        removeComments: true,
       });
-    })
+    }),
   );
   return results;
 }
@@ -122,6 +122,7 @@ async function processBatch(files: string[]) {
 ## CLI Reference
 
 ### Basic Commands
+
 It is assumed that it is installed globally.
 
 ```bash
@@ -171,8 +172,9 @@ Use with: `html-rag-optimizer --config html-rag-optimizer.json input.html -o out
 ## What Gets Optimized
 
 ### Removed by Default
+
 - `<script>` tags and content
-- `<style>` tags and content  
+- `<style>` tags and content
 - `<meta>` tags
 - HTML comments (`<!-- -->`)
 - All HTML attributes (class, id, style, etc.)
@@ -180,35 +182,54 @@ Use with: `html-rag-optimizer --config html-rag-optimizer.json input.html -o out
 - Excess whitespace and formatting
 
 ### Preserved
+
 - Semantic HTML structure
 - Text content
 - Essential tags (headings, paragraphs, lists, etc.)
 - HTML entities (`&amp;`, `&lt;`, etc.)
 
 ### Before Optimization
+
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Sample Page</title>
-  <style>body { font-family: Arial; }</style>
-</head>
-<body>
-  <div class="container" id="main">
-    <h1 class="title">   Welcome to Our Site   </h1>
-    <!-- Navigation goes here -->
-    <p class="intro">This is a   sample   paragraph.</p>
-    <div></div>
-    <script>console.log('hello');</script>
-  </div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sample Page</title>
+    <style>
+      body {
+        font-family: Arial;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" id="main">
+      <h1 class="title">Welcome to Our Site</h1>
+      <!-- Navigation goes here -->
+      <p class="intro">This is a sample paragraph.</p>
+      <div></div>
+      <script>
+        console.log("hello");
+      </script>
+    </div>
+  </body>
 </html>
 ```
 
 ### After Optimization
+
 ```html
-<html><head><title>Sample Page</title></head><body><div><h1>Welcome to Our Site</h1><p>This is a sample paragraph.</p></div></body></html>
+<html>
+  <head>
+    <title>Sample Page</title>
+  </head>
+  <body>
+    <div>
+      <h1>Welcome to Our Site</h1>
+      <p>This is a sample paragraph.</p>
+    </div>
+  </body>
+</html>
 ```
 
 ## Performance
@@ -221,6 +242,7 @@ Use with: `html-rag-optimizer --config html-rag-optimizer.json input.html -o out
 ## Use Cases
 
 ### RAG Systems
+
 Perfect for preparing HTML content for vector databases and search systems:
 
 ```typescript
@@ -228,36 +250,38 @@ Perfect for preparing HTML content for vector databases and search systems:
 const webContent = await fetchWebPage(url);
 const optimizedForRAG = optimizeHtml(webContent, {
   removeComments: true,
-  minifyText: true
+  minifyText: true,
 });
 // Index optimizedForRAG in your vector database
 ```
 
 ### Documentation Processing
+
 Clean up documentation before feeding to LLMs:
 
 ```typescript
-const docs = await fs.readFile('documentation.html', 'utf-8');
+const docs = await fs.readFile("documentation.html", "utf-8");
 const cleanDocs = optimizeHtml(docs, {
-  excludeTags: ['code', 'pre'], // Keep code examples
+  excludeTags: ["code", "pre"], // Keep code examples
 });
 ```
 
 ### Web Scraping Cleanup
+
 Clean scraped content for analysis:
 
 ```typescript
 const scrapedHTML = await scrapeWebsite(url);
 const cleanContent = optimizeHtml(scrapedHTML, {
   removeComments: true,
-  minifyText: true
+  minifyText: true,
 });
 ```
 
 ## Requirements
 
-- Node.js 18 or higher
-- TypeScript 5.0+ (for development)
+- Node.js 22.12 or higher
+- For development: Node.js ^22.18.0 || ^24.11.0 || >=26.0.0 (Vite+ requirement)
 
 ## Development
 
@@ -267,14 +291,19 @@ git clone https://github.com/your-org/html-rag-optimizer.git
 cd html-rag-optimizer
 
 # Install dependencies
-pnpm install
+bun install
+
+# Build (required before running the CLI tests)
+bun run build
 
 # Run tests
-pnpm test
-
-# Build
-pnpm build
+bun run test
 
 # Run examples
-pnpm dlx tsx examples/basic-usage.ts
+bun examples/basic-usage.ts
+
+# Publish (run CI explicitly before publishing)
+bun run ci && bun publish
 ```
+
+Use `bun run test` / `bun run build`; `bun test` and `bun build` run Bun's built-in tools instead of the package scripts.

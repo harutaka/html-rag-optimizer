@@ -1,6 +1,6 @@
 import { promises as fs } from "node:fs";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
 import { optimizeHtmlDir, optimizeHtmlFile } from "../src/utils/file-handler";
 
 const testDir = "/tmp/html-rag-optimizer-test";
@@ -32,9 +32,7 @@ describe("File Handler", () => {
       const inputPath = join(testDir, "non-existent.html");
       const outputPath = join(testDir, "output.html");
 
-      await expect(optimizeHtmlFile(inputPath, outputPath)).rejects.toThrow(
-        "Input file not found",
-      );
+      await expect(optimizeHtmlFile(inputPath, outputPath)).rejects.toThrow("Input file not found");
     });
 
     it("should create output directory if it does not exist", async () => {
@@ -55,18 +53,9 @@ describe("File Handler", () => {
       const outputDir = join(testDir, "output");
 
       await fs.mkdir(inputDir, { recursive: true });
-      await fs.writeFile(
-        join(inputDir, "file1.html"),
-        '<div class="test">Content1</div>',
-      );
-      await fs.writeFile(
-        join(inputDir, "file2.html"),
-        '<p id="test">Content2</p>',
-      );
-      await fs.writeFile(
-        join(inputDir, "not-html.txt"),
-        "This should be ignored",
-      );
+      await fs.writeFile(join(inputDir, "file1.html"), '<div class="test">Content1</div>');
+      await fs.writeFile(join(inputDir, "file2.html"), '<p id="test">Content2</p>');
+      await fs.writeFile(join(inputDir, "not-html.txt"), "This should be ignored");
 
       await optimizeHtmlDir(inputDir, outputDir);
 
@@ -93,10 +82,7 @@ describe("File Handler", () => {
 
       await optimizeHtmlDir(inputDir, outputDir);
 
-      const result = await fs.readFile(
-        join(outputDir, "subdir", "nested.html"),
-        "utf-8",
-      );
+      const result = await fs.readFile(join(outputDir, "subdir", "nested.html"), "utf-8");
       expect(result).toBe("<div>Nested</div>");
     });
   });
