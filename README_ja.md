@@ -291,14 +291,19 @@ git clone https://github.com/your-org/html-rag-optimizer.git
 cd html-rag-optimizer
 
 # 依存関係のインストール
-pnpm install
+bun install
 
 # ビルド（CLIテストの実行前に必要）
-pnpm build
+bun run build
 
 # テスト実行
-pnpm test
+bun run test
 
 # サンプル実行
-pnpm dlx tsx examples/basic-usage.ts
+bun examples/basic-usage.ts
+
+# 公開（公開前にCIを明示的に実行）
+bun run ci && bun publish
 ```
+
+`bun test` と `bun build` はBun組み込みのツールが起動するため、`bun run test` / `bun run build` を使ってください。

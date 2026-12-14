@@ -291,14 +291,19 @@ git clone https://github.com/your-org/html-rag-optimizer.git
 cd html-rag-optimizer
 
 # Install dependencies
-pnpm install
+bun install
 
 # Build (required before running the CLI tests)
-pnpm build
+bun run build
 
 # Run tests
-pnpm test
+bun run test
 
 # Run examples
-pnpm dlx tsx examples/basic-usage.ts
+bun examples/basic-usage.ts
+
+# Publish (run CI explicitly before publishing)
+bun run ci && bun publish
 ```
+
+Use `bun run test` / `bun run build`; `bun test` and `bun build` run Bun's built-in tools instead of the package scripts.

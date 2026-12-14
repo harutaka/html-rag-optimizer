@@ -6,23 +6,26 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### Development Commands
 
-- `pnpm test` - Run all tests once with Vitest via Vite+ (`vp test`; CLI tests require `pnpm build` first)
-- `pnpm test:watch` - Run tests in watch mode for development
-- `pnpm test:coverage` - Run tests with coverage report
-- `pnpm build` - Build the library with `vp pack` (tsdown; dual ESM/CommonJS output)
-- `pnpm dev` - Build in watch mode for development
-- `pnpm lint` - Lint with Oxlint (`vp lint`)
-- `pnpm lint:fix` - Auto-fix lint issues
-- `pnpm format` - Format with Oxfmt (`vp fmt`)
-- `pnpm check` - Format check, lint, and type-check together (`vp check`)
-- `pnpm check:fix` - Format and apply lint auto-fixes
-- `pnpm run ci` - Complete CI pipeline (check, build, test). Use `pnpm run`, since `pnpm ci` is a pnpm built-in
+- `bun run test` - Run all tests once with Vitest via Vite+ (`vp test`; CLI tests require `bun run build` first)
+- `bun run test:watch` - Run tests in watch mode for development
+- `bun run test:coverage` - Run tests with coverage report
+- `bun run build` - Build the library with `vp pack` (tsdown; dual ESM/CommonJS output)
+- `bun run dev` - Build in watch mode for development
+- `bun run lint` - Lint with Oxlint (`vp lint`)
+- `bun run lint:fix` - Auto-fix lint issues
+- `bun run format` - Format with Oxfmt (`vp fmt`)
+- `bun run check` - Format check, lint, and type-check together (`vp check`)
+- `bun run check:fix` - Format and apply lint auto-fixes
+- `bun run ci` - Complete CI pipeline (check, build, test)
+- `bun run ci && bun publish` - Publish. Run CI explicitly; `prepublishOnly` is skipped when `ignore-scripts=true` is set in `.npmrc`
+
+Bun is the package manager. Always use `bun run <script>`: `bun test` and `bun build` invoke Bun's built-in test runner and bundler instead of the package scripts.
 
 ### Specific Test Commands
 
-- `pnpm test optimizer.test.ts` - Run optimizer unit tests
-- `pnpm test cli.test.ts` - Run CLI integration tests
-- `pnpm test integration.test.ts performance.test.ts` - Run integration and performance tests
+- `bun run test optimizer.test.ts` - Run optimizer unit tests
+- `bun run test cli.test.ts` - Run CLI integration tests
+- `bun run test integration.test.ts performance.test.ts` - Run integration and performance tests
 
 ### CLI Usage Examples
 
