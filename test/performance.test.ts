@@ -1,5 +1,5 @@
 import { promises as fs } from "node:fs";
-import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
+import { afterEach, describe, expect, it } from "vite-plus/test";
 import { optimizeHtml, optimizeHtmlFile } from "../src/index";
 import { cleanupTempFiles, createTempFile } from "./helpers/file-utils";
 import { generateComplexHtml, generateLargeHtml, generateMediumHtml } from "./helpers/generators";
